@@ -72,7 +72,7 @@ const StudentDashboard = () => {
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 mb-24">
         <StatsCard icon={<HiOutlineClipboardList />} label="Total" value={stats.total} color="indigo" delay={0} />
         <StatsCard icon={<HiOutlineExclamation />}   label="Open" value={stats.open} color="amber" delay={60} />
         <StatsCard icon={<HiOutlineClock />}          label="In Progress" value={stats.inProgress} color="blue" delay={120} />
@@ -80,12 +80,12 @@ const StudentDashboard = () => {
       </div>
 
       {/* Search + Filters */}
-      <div className="flex flex-col sm:flex-row gap-4 mb-8 animate-fadeInUp" style={{ animationDelay: '0.15s' }}>
-        <div className="search-bar flex-1 max-w-sm">
-          <HiOutlineSearch className="search-icon" />
-          <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} className="input-field" placeholder="Search complaints..." />
+      <div className="flex flex-col xl:flex-row gap-8 items-start xl:items-center mb-20 animate-fadeInUp" style={{ animationDelay: '0.15s' }}>
+        <div className="search-bar w-full xl:w-[500px] shrink-0">
+          <HiOutlineSearch className="search-icon text-2xl left-5 text-slate-400" />
+          <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} className="input-field !pl-16 py-5 text-[16px] tracking-wide shadow-lg" placeholder="Search complaints..." />
         </div>
-        <div className="flex gap-2 overflow-x-auto">
+        <div className="flex gap-4 overflow-x-auto pb-4 xl:pb-0 w-full">
           {filters.map(f => (
             <button key={f.key} onClick={() => setFilter(f.key)} className={`filter-tab ${filter === f.key ? 'filter-tab-active' : ''}`}>
               {f.label}

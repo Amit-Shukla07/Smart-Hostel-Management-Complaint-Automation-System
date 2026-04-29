@@ -40,73 +40,82 @@ function App() {
   return (
     <Router>
       <AuthProvider>
-        <div className="min-h-screen bg-slate-950">
-          <Navbar />
-          <Toaster
-            position="top-right"
-            toastOptions={{
-              style: {
-                background: '#1e293b',
-                color: '#e2e8f0',
-                border: '1px solid rgba(71, 85, 105, 0.5)',
-                borderRadius: '12px',
-                fontSize: '14px',
-              },
-              success: {
-                iconTheme: { primary: '#4ade80', secondary: '#1e293b' },
-              },
-              error: {
-                iconTheme: { primary: '#ef4444', secondary: '#1e293b' },
-              },
-            }}
-          />
-          <Routes>
-            {/* Public */}
-            <Route path="/login" element={<Login />} />
-            <Route path="/register" element={<Register />} />
+        <div className="min-h-screen bg-slate-950 relative overflow-x-hidden">
+          {/* Global Background Image & Overlay */}
+          <div className="fixed inset-0 z-0 pointer-events-none" style={{ backgroundImage: "url('/infra12.png')", backgroundSize: "cover", backgroundPosition: "center" }}></div>
+          <div className="fixed inset-0 bg-slate-950/85 z-0 pointer-events-none"></div>
 
-            {/* Home redirect */}
-            <Route path="/" element={<HomeRedirect />} />
+          {/* Main App Content */}
+          <div className="relative z-10 min-h-screen flex flex-col">
+            <Navbar />
+            <Toaster
+              position="top-right"
+              toastOptions={{
+                style: {
+                  background: '#1e293b',
+                  color: '#e2e8f0',
+                  border: '1px solid rgba(71, 85, 105, 0.5)',
+                  borderRadius: '12px',
+                  fontSize: '14px',
+                },
+                success: {
+                  iconTheme: { primary: '#4ade80', secondary: '#1e293b' },
+                },
+                error: {
+                  iconTheme: { primary: '#ef4444', secondary: '#1e293b' },
+                },
+              }}
+            />
+            <div className="flex-1">
+              <Routes>
+                {/* Public */}
+                <Route path="/login" element={<Login />} />
+                <Route path="/register" element={<Register />} />
 
-            {/* Student */}
-            <Route path="/student" element={
-              <ProtectedRoute roles={['student']}>
-                <StudentDashboard />
-              </ProtectedRoute>
-            } />
-            <Route path="/complaint/new" element={
-              <ProtectedRoute roles={['student']}>
-                <ComplaintForm />
-              </ProtectedRoute>
-            } />
+                {/* Home redirect */}
+                <Route path="/" element={<HomeRedirect />} />
 
-            {/* Admin / Warden */}
-            <Route path="/admin" element={
-              <ProtectedRoute roles={['admin', 'warden']}>
-                <AdminDashboard />
-              </ProtectedRoute>
-            } />
-            <Route path="/rooms" element={
-              <ProtectedRoute roles={['admin', 'warden']}>
-                <RoomManagement />
-              </ProtectedRoute>
-            } />
-            <Route path="/schedules" element={
-              <ProtectedRoute roles={['admin', 'warden']}>
-                <ScheduleManagement />
-              </ProtectedRoute>
-            } />
+                {/* Student */}
+                <Route path="/student" element={
+                  <ProtectedRoute roles={['student']}>
+                    <StudentDashboard />
+                  </ProtectedRoute>
+                } />
+                <Route path="/complaint/new" element={
+                  <ProtectedRoute roles={['student']}>
+                    <ComplaintForm />
+                  </ProtectedRoute>
+                } />
 
-            {/* Maintenance */}
-            <Route path="/maintenance" element={
-              <ProtectedRoute roles={['maintenance']}>
-                <MaintenanceDashboard />
-              </ProtectedRoute>
-            } />
+                {/* Admin / Warden */}
+                <Route path="/admin" element={
+                  <ProtectedRoute roles={['admin', 'warden']}>
+                    <AdminDashboard />
+                  </ProtectedRoute>
+                } />
+                <Route path="/rooms" element={
+                  <ProtectedRoute roles={['admin', 'warden']}>
+                    <RoomManagement />
+                  </ProtectedRoute>
+                } />
+                <Route path="/schedules" element={
+                  <ProtectedRoute roles={['admin', 'warden']}>
+                    <ScheduleManagement />
+                  </ProtectedRoute>
+                } />
 
-            {/* 404 */}
-            <Route path="*" element={<NotFound />} />
-          </Routes>
+                {/* Maintenance */}
+                <Route path="/maintenance" element={
+                  <ProtectedRoute roles={['maintenance']}>
+                    <MaintenanceDashboard />
+                  </ProtectedRoute>
+                } />
+
+                {/* 404 */}
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </div>
+          </div>
         </div>
       </AuthProvider>
     </Router>

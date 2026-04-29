@@ -92,7 +92,7 @@ const AdminDashboard = () => {
       </div>
 
       {/* ── Stats — 4 cards max per row, cleaner ── */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 mb-8">
         <StatsCard icon={<HiOutlineClipboardList />} label="Total" value={stats?.total || 0} color="indigo" delay={0} />
         <StatsCard icon={<HiOutlineExclamation />}   label="Open" value={stats?.open || 0} color="amber" delay={60} />
         <StatsCard icon={<HiOutlineClock />}          label="In Progress" value={stats?.inProgress || 0} color="blue" delay={120} />
@@ -100,14 +100,14 @@ const AdminDashboard = () => {
       </div>
 
       {/* ── Secondary stats row ── */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-5 mb-24">
         <StatsCard icon={<HiOutlineUsers />} label="Staff Members" value={staff.length} color="purple" delay={240} />
         {stats?.byCategory?.length > 0 && (
-          <div className="glass-card-static p-5 col-span-2 lg:col-span-3 opacity-0 animate-fadeInUp flex items-center gap-4 flex-wrap" style={{ animationDelay: '300ms', animationFillMode: 'forwards' }}>
-            <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-[0.08em] shrink-0">By Category</span>
-            <div className="flex gap-2.5 flex-wrap">
+          <div className="glass-card-static p-6 col-span-2 lg:col-span-3 opacity-0 animate-fadeInUp flex items-center gap-5 flex-wrap" style={{ animationDelay: '300ms', animationFillMode: 'forwards' }}>
+            <span className="text-[13px] font-bold text-slate-500 uppercase tracking-[0.1em] shrink-0">By Category</span>
+            <div className="flex gap-3 flex-wrap">
               {stats.byCategory.map(cat => (
-                <div key={cat._id} className={`category-${cat._id} px-3 py-1.5 rounded-lg text-[12px] font-semibold capitalize`}>
+                <div key={cat._id} className={`category-${cat._id} px-4 py-2 rounded-xl text-[14px] font-bold capitalize`}>
                   {cat._id?.replace('_', ' ')}: {cat.count}
                 </div>
               ))}
@@ -117,12 +117,12 @@ const AdminDashboard = () => {
       </div>
 
       {/* ── Search + Filters ── */}
-      <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center mb-8 animate-fadeInUp" style={{ animationDelay: '0.2s' }}>
-        <div className="search-bar w-full sm:w-80">
-          <HiOutlineSearch className="search-icon" />
-          <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} className="input-field" placeholder="Search complaints..." />
+      <div className="flex flex-col xl:flex-row gap-8 items-start xl:items-center mb-20 animate-fadeInUp" style={{ animationDelay: '0.2s' }}>
+        <div className="search-bar w-full xl:w-[500px] shrink-0">
+          <HiOutlineSearch className="search-icon text-2xl left-5 text-slate-400" />
+          <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} className="input-field !pl-16 py-5 text-[16px] tracking-wide shadow-lg" placeholder="Search complaints..." />
         </div>
-        <div className="flex gap-2 overflow-x-auto">
+        <div className="flex gap-4 overflow-x-auto pb-4 xl:pb-0 w-full">
           {filters.map(f => (
             <button key={f.key} onClick={() => setFilter(f.key)} className={`filter-tab ${filter === f.key ? 'filter-tab-active' : ''}`}>
               {f.label}
@@ -132,17 +132,17 @@ const AdminDashboard = () => {
         </div>
       </div>
 
-      {/* ── Complaints — Single column list for clarity ── */}
+      {/* ── Complaints — Grid view for clarity ── */}
       {filtered.length === 0 ? (
         <div className="glass-card-static p-16 text-center animate-fadeIn">
-          <div className="w-14 h-14 rounded-2xl bg-slate-800/80 flex items-center justify-center mx-auto mb-4">
-            <HiOutlineClipboardList className="text-2xl text-slate-600" />
+          <div className="w-16 h-16 rounded-2xl bg-slate-800/80 flex items-center justify-center mx-auto mb-5">
+            <HiOutlineClipboardList className="text-3xl text-slate-600" />
           </div>
-          <h3 className="text-base font-semibold text-slate-300 mb-1">No complaints found</h3>
-          <p className="text-[13px] text-slate-500">{search ? `No results for "${search}"` : 'All clear!'}</p>
+          <h3 className="text-lg font-semibold text-slate-300 mb-2">No complaints found</h3>
+          <p className="text-[14px] text-slate-500">{search ? `No results for "${search}"` : 'All clear!'}</p>
         </div>
       ) : (
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-8 lg:gap-10 md:grid-cols-2 xl:grid-cols-2">
           {filtered.map((c, i) => (
             <ComplaintCard
               key={c._id}

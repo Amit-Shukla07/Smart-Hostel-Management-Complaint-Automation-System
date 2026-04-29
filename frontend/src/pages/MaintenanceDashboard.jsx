@@ -70,7 +70,7 @@ const MaintenanceDashboard = () => {
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 mb-24">
         <StatsCard icon={<HiOutlineClipboardList />} label="Total" value={stats.total} color="indigo" delay={0} />
         <StatsCard icon={<MdOutlineConstruction />}  label="Assigned" value={stats.assigned} color="amber" delay={60} />
         <StatsCard icon={<HiOutlineClock />}          label="In Progress" value={stats.inProgress} color="blue" delay={120} />
@@ -78,12 +78,12 @@ const MaintenanceDashboard = () => {
       </div>
 
       {/* Search + Filters */}
-      <div className="flex flex-col sm:flex-row gap-4 mb-8 animate-fadeInUp" style={{ animationDelay: '0.15s', animationFillMode: 'forwards', opacity: 0 }}>
-        <div className="search-bar flex-1 max-w-sm">
-          <HiOutlineSearch className="search-icon" />
-          <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} className="input-field" placeholder="Search assignments..." />
+      <div className="flex flex-col xl:flex-row gap-8 items-start xl:items-center mb-20 animate-fadeInUp" style={{ animationDelay: '0.15s', animationFillMode: 'forwards', opacity: 0 }}>
+        <div className="search-bar w-full xl:w-[500px] shrink-0">
+          <HiOutlineSearch className="search-icon text-2xl left-5 text-slate-400" />
+          <input type="text" value={search} onChange={(e) => setSearch(e.target.value)} className="input-field !pl-16 py-5 text-[16px] tracking-wide shadow-lg" placeholder="Search assignments..." />
         </div>
-        <div className="flex gap-2 overflow-x-auto">
+        <div className="flex gap-4 overflow-x-auto pb-4 xl:pb-0 w-full">
           {filters.map(f => (
             <button key={f.key} onClick={() => setFilter(f.key)} className={`filter-tab ${filter === f.key ? 'filter-tab-active' : ''}`}>
               {f.label}
@@ -101,17 +101,17 @@ const MaintenanceDashboard = () => {
           <p className="text-[13px] text-slate-500">{search ? `No results for "${search}"` : 'No tasks assigned yet.'}</p>
         </div>
       ) : (
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid gap-8 lg:gap-10 md:grid-cols-2 xl:grid-cols-2">
           {filtered.map((a, i) => (
-            <div key={a._id} className={`glass-card p-6 opacity-0 animate-fadeInUp ${priorityBorder[a.complaint?.priority] || ''}`} style={{ animationDelay: `${i*60}ms`, animationFillMode: 'forwards' }}>
+            <div key={a._id} className={`glass-card p-8 sm:p-10 opacity-0 animate-fadeInUp ${priorityBorder[a.complaint?.priority] || ''}`} style={{ animationDelay: `${i*60}ms`, animationFillMode: 'forwards' }}>
               {/* Header */}
-              <div className="flex items-start justify-between gap-4 mb-4">
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className={`category-${a.complaint?.category} w-10 h-10 rounded-xl flex items-center justify-center text-xl shrink-0`}>{categoryIcons[a.complaint?.category] || categoryIcons.other}</div>
+              <div className="flex items-start justify-between gap-6 mb-6">
+                <div className="flex items-center gap-5 min-w-0">
+                  <div className={`category-${a.complaint?.category} w-14 h-14 rounded-2xl flex items-center justify-center text-3xl shrink-0`}>{categoryIcons[a.complaint?.category] || categoryIcons.other}</div>
                   <div className="min-w-0">
-                    <h3 className="text-[14px] font-semibold text-white capitalize leading-tight truncate">{a.complaint?.category?.replace('_', ' ')}</h3>
-                    <span className={`inline-flex items-center gap-1.5 text-[11px] font-semibold mt-1 ${priorityLabel[a.complaint?.priority]}`}>
-                      <span className={`w-1.5 h-1.5 rounded-full ${priorityDot[a.complaint?.priority]}`}></span>
+                    <h3 className="text-[17px] font-bold text-white capitalize leading-tight truncate tracking-wide">{a.complaint?.category?.replace('_', ' ')}</h3>
+                    <span className={`inline-flex items-center gap-2 text-[13px] font-bold mt-2 tracking-wide ${priorityLabel[a.complaint?.priority]}`}>
+                      <span className={`w-2 h-2 rounded-full shadow-sm ${priorityDot[a.complaint?.priority]}`}></span>
                       {a.complaint?.priority} priority
                     </span>
                   </div>
@@ -119,24 +119,27 @@ const MaintenanceDashboard = () => {
                 <div className="shrink-0"><StatusBadge status={a.status} createdAt={a.createdAt} /></div>
               </div>
 
-              <p className="text-[13px] text-slate-300/85 mb-4 leading-[1.6]">{a.complaint?.description}</p>
+              <p className="text-[15px] text-slate-300/90 mb-6 leading-[1.8] tracking-wide">{a.complaint?.description}</p>
 
-              <div className="flex items-center gap-2.5 mb-4 flex-wrap">
-                <span className="inline-flex items-center gap-1.5 text-[11px] text-slate-400 bg-slate-800/50 rounded-md px-2.5 py-1"><HiOutlineLocationMarker className="text-[13px] text-slate-500" /> {a.complaint?.roomNumber}</span>
-                <span className="inline-flex items-center gap-1.5 text-[11px] text-slate-400 bg-slate-800/50 rounded-md px-2.5 py-1"><HiOutlineUser className="text-[13px] text-slate-500" /> {a.complaint?.student?.name || 'Student'}</span>
+              <div className="flex items-center gap-3.5 mb-6 flex-wrap">
+                <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-slate-400 bg-slate-800/60 rounded-lg px-3.5 py-2"><HiOutlineLocationMarker className="text-[15px] text-slate-500" /> {a.complaint?.roomNumber}</span>
+                <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-slate-400 bg-slate-800/60 rounded-lg px-3.5 py-2"><HiOutlineUser className="text-[15px] text-slate-500" /> {a.complaint?.student?.name || 'Student'}</span>
               </div>
 
               {a.notes && (
-                <div className="text-[12px] text-slate-400 mb-4 bg-indigo-500/5 border border-indigo-500/10 rounded-lg px-3.5 py-2.5">📝 {a.notes}</div>
+                <div className="text-[14px] text-slate-400 mb-6 bg-indigo-500/5 border border-indigo-500/10 rounded-xl px-5 py-3.5 tracking-wide flex items-center gap-3">
+                  <span className="text-lg">📝</span> 
+                  <span>{a.notes}</span>
+                </div>
               )}
 
               {a.status !== 'completed' ? (
-                <div className="flex gap-3 pt-3 border-t border-slate-700/30">
-                  {a.status === 'assigned' && <button onClick={() => handleUpdate(a._id, 'in_progress')} className="btn-secondary text-[12px] py-2.5 px-5 cursor-pointer">▶ Start Working</button>}
-                  <button onClick={() => handleUpdate(a._id, 'completed')} className="btn-success text-[12px] py-2.5 px-5 cursor-pointer">✓ Mark Complete</button>
+                <div className="flex gap-4 pt-5 mt-4 border-t border-slate-700/30">
+                  {a.status === 'assigned' && <button onClick={() => handleUpdate(a._id, 'in_progress')} className="btn-secondary text-[14px] py-3 px-8 font-bold tracking-wide shadow-lg cursor-pointer">▶ Start Working</button>}
+                  <button onClick={() => handleUpdate(a._id, 'completed')} className="btn-success text-[14px] py-3 px-8 font-bold tracking-wide shadow-lg shadow-emerald-500/20 cursor-pointer">✓ Mark Complete</button>
                 </div>
               ) : (
-                <p className="text-[12px] text-emerald-400 font-medium pt-3 border-t border-slate-700/30">✅ Completed {a.completedAt && `on ${new Date(a.completedAt).toLocaleDateString()}`}</p>
+                <p className="text-[14px] text-emerald-400 font-bold pt-5 mt-4 border-t border-slate-700/30 tracking-wide">✅ Completed {a.completedAt && `on ${new Date(a.completedAt).toLocaleDateString()}`}</p>
               )}
             </div>
           ))}

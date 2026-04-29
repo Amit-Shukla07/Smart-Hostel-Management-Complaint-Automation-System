@@ -11,15 +11,15 @@ const StatsCard = ({ icon, label, value, color, delay = 0 }) => {
 
   return (
     <div
-      className="glass-card-static p-5 flex items-center gap-4 opacity-0 animate-fadeInUp"
+      className="glass-card-static p-7 flex items-center gap-6 opacity-0 animate-fadeInUp shadow-lg"
       style={{ animationDelay: `${delay}ms`, animationFillMode: 'forwards' }}
     >
-      <div className={`w-11 h-11 rounded-xl bg-gradient-to-br ${c.bg} flex items-center justify-center text-white text-lg shadow-md ${c.shadow} shrink-0`}>
+      <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${c.bg} flex items-center justify-center text-white text-2xl shadow-lg ${c.shadow} shrink-0`}>
         {icon}
       </div>
       <div className="min-w-0">
-        <p className="text-[22px] font-bold text-white leading-none">{value}</p>
-        <p className="text-[11px] text-slate-400 font-medium mt-1.5 uppercase tracking-[0.08em]">{label}</p>
+        <p className="text-[28px] font-bold text-white leading-none tracking-tight">{value}</p>
+        <p className="text-[13px] text-slate-400 font-semibold mt-2.5 uppercase tracking-[0.1em]">{label}</p>
       </div>
     </div>
   );
